@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>رسم ورد التوليب التفاعلي</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #0b0b0b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        canvas { display: block; }
+        .instruction {
+            position: absolute; top: 20px; color: white;
+            font-family: 'Arial', sans-serif; pointer-events: none;
+            text-align: center; opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instruction">اضغط لزراعة ورد التوليب 🌷</div>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function drawTulip(x, y) {
+            const height = Math.random() * 40 + 30;
+            const width = height * 0.7;
+            const colorHue = Math.random() * 40 + 340; // ألوان بين الأحمر والوردي
+
+            // 1. رسم الساق (طويل ومنحني قليلاً)
+            ctx.beginPath();
+            ctx.strokeStyle = '#2d5a27';
+            ctx.lineWidth = 3;
+            ctx.moveTo(x, y + 20);
+            ctx.quadraticCurveTo(x - 10, y + 150, x, canvas.height);
+            ctx.stroke();
+
+            // 2. رسم الأوراق الخضراء على الساق
+            ctx.fillStyle = '#3e7d37';
+            ctx.beginPath();
+            ctx.ellipse(x - 5, y + 80, 10, 30, Math.PI / 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3. رسم بتلات التوليب (على شكل بيضاوي متداخل)
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = `hsla(${colorHue}, 80%, 60%, 0.5)`;
+
+            // البتلة اليسرى
+            ctx.fillStyle = `hsl(${colorHue}, 80%, 50%)`;
+            ctx.beginPath();
+            ctx.ellipse(x - width/4, y, width/2, height/2, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // البتلة اليمنى
+            ctx.fillStyle = `hsl(${colorHue}, 80%, 40%)`;
+            ctx.beginPath();
+            ctx.ellipse(x + width/4, y, width/2, height/2, 0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // البتلة الوسطى (الأساسية)
+            ctx.fillStyle = `hsl(${colorHue}, 90%, 60%)`;
+            ctx.beginPath();
+            ctx.ellipse(x, y, width/2.2, height/1.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.shadowBlur = 0; // إعادة تصفير التوهج للرسمة القادمة
+        }
+
+        // محاكاة الكود التلقائي
+        window.setTimeout(() => {
+            drawTulip(canvas.width * 0.7, canvas.height * 0.4);
+            setTimeout(() => drawTulip(canvas.width * 0.5, canvas.height * 0.5), 300);
+            setTimeout(() => drawTulip(canvas.width * 0.3, canvas.height * 0.45), 600);
+        }, 500);
+
+        window.addEventListener('mousedown', (e) => {
+            drawTulip(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
